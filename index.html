@@ -1,79 +1,533 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- =====================================================
+     DOCUMENT SETTINGS
+     ===================================================== -->
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aleese Block | Phonetician</title>
-  <style>
-    body {
-      max-width: 850px;
-      margin: 60px auto;
-      padding: 0 25px;
-      font-family: Georgia, serif;
-      color: #333;
-      line-height: 1.7;
-      background: #faf9f6;
-    }
-    h1, h2, nav {
-      font-family: Arial, sans-serif;
-    }
-    h1 {
-      font-size: 2.4rem;
-      margin-bottom: 5px;
-    }
-    nav {
-      margin: 25px 0 40px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 15px;
-    }
-    nav a {
-      margin-right: 22px;
-      color: #526b65;
-      text-decoration: none;
-    }
-    a { color: #526b65; }
-    h2 { margin-top: 35px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aleese Block | Phonetics and Phonology</title>
+
+    <!-- =================================================
+         CSS: WEBSITE DESIGN AND FORMATTING
+         ================================================= -->
+
+    <style>
+
+        /* -------------------------------------------------
+           1. GLOBAL SETTINGS
+           ------------------------------------------------- */
+
+        /* Website colour palette */
+        :root {
+            --background: #F7F6F0;
+            --text: #343A35;
+            --accent: #596653;
+            --secondary: #899681;
+            --border: #DEDCD1;
+            --white: #FFFFFF;
+        }
+
+        /* Basic formatting for the whole page */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.7;
+        }
+
+        /* Main headings use an elegant serif font */
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+        }
+
+        /* Main name at the top of the website */
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+        }
+
+        /* Section headings */
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 45px;
+            margin-bottom: 15px;
+        }
+
+        /* Smaller headings */
+        h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Paragraph formatting */
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* All hyperlinks */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* -------------------------------------------------
+           2. HEADER
+           Small photograph beside name and academic title.
+           ------------------------------------------------- */
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Profile photograph */
+
+        .profile-photo {
+    width: 128px;
+    height: 158px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: block;
+}
+
+        /* Text beside the photograph */
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-size: 2rem;
+            margin: 0 0 2px 0;
+        }
+
+        .header-text p {
+            margin: 2px 0;
+        }
+
+        /* Professional title */
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-top: 0;
+        }
+
+        /* Institutional affiliation */
+
+        .affiliation {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+
+        /* -------------------------------------------------
+           3. NAVIGATION BAR
+           Links to different sections of your website.
+           ------------------------------------------------- */
+
+        nav {
+            margin-top: 20px;
+            margin-bottom: 45px;
+            padding: 15px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav a {
+            margin-right: 25px;
+            font-size: 0.95rem;
+            color: var(--accent);
+        }
+
+
+        /* -------------------------------------------------
+           4. GENERAL CONTENT SECTIONS
+           ------------------------------------------------- */
+
+        section {
+            margin-bottom: 45px;
+        }
+
+
+        /* -------------------------------------------------
+           5. RESEARCH PROJECT FEATURE
+           Styling for the DanTRACE project.
+           ------------------------------------------------- */
+
+        .project {
+            background-color: var(--white);
+            padding: 25px;
+            border-left: 4px solid var(--secondary);
+            margin-top: 20px;
+        }
+
+        .project-title {
+            margin-top: 5px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .project-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+        }
+
+        .project-details {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+
+        /* -------------------------------------------------
+           6. FOOTER
+           ------------------------------------------------- */
+
+        footer {
+            margin-top: 70px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+
+        /* -------------------------------------------------
+           7. MOBILE FORMATTING
+           Adjustments for smaller screens.
+           ------------------------------------------------- */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 30px 20px;
+            }
+
+            .profile-photo {
+                width: 50px;
+                height: 62px;
+            }
+
+            .header-text h1 {
+                font-size: 1.7rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .affiliation {
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 15px 5px 0;
+            }
+
+        }
+
+    </style>
 </head>
+
+
+<!-- =====================================================
+     WEBSITE CONTENT
+     Everything below this point is visible on the website.
+     ===================================================== -->
+
 <body>
 
-  <h1>Aleese Block</h1>
-  <p>Phonetician · Linguist · Researcher</p>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <!-- =================================================
+         HEADER: PHOTO AND ACADEMIC INTRODUCTION
+         ================================================= -->
 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-      I am a phonetician interested in speech variation,
-      sound change, and the relationship between speech
-      production and perception.
-    </p>
-  </section>
+    <header class="header">
 
-  <section id="research">
-    <h2>Research</h2>
-    <p>
-      My research focuses on acoustic phonetics, vowel
-      systems, speech perception, and language variation.
-    </p>
-  </section>
+        <!-- Small professional photograph -->
+        <img
+            src="images/aleese.jpg"
+            alt="Portrait of Aleese Block"
+            class="profile-photo"
+        >
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <p>Publications and conference presentations coming soon.</p>
-  </section>
+        <!-- Name and professional information -->
+        <div class="header-text">
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: your.email@example.com</p>
-  </section>
+            <h1>Aleese Block</h1>
+
+            <p class="subtitle">
+                Researcher in Phonetics and Phonology
+            </p>
+
+            <p class="affiliation">
+                Ludwig-Maximilians-Universität München (LMU)
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         NAVIGATION
+         Each link takes visitors to a section further down.
+         ================================================= -->
+
+    <nav>
+
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- =================================================
+         ABOUT
+         Your academic biography and introduction.
+         ================================================= -->
+
+    <section id="about">
+
+        <h2>About</h2>
+
+        <p>
+            I am a researcher in phonetics and phonology
+            at the Institute for Phonetics and Speech Processing at LMU Munich.
+        </p>
+
+        <p>
+            My research explores speech variation, sound change,
+            and the relationship between speech production
+            and perception. My interests include acoustic
+            phonetics, vowel systems, speech perception,
+            and language variation.
+        </p>
+
+        <!-- Academic background -->
+
+        <p>
+            I received my PhD in Linguistics from UC Davis
+            in 2023, supervised by Georgia Zellou.
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         RESEARCH
+         General description of your research interests.
+         ================================================= -->
+
+    <section id="research">
+
+        <h2>Research</h2>
+
+        <p>
+            My research focuses on phonetic variation and
+            sound change, with particular interests in
+            vowel systems, acoustic phonetics, and
+            speech perception.
+        </p>
+
+        <!-- Individual research topics -->
+
+        <h3>Research interests</h3>
+
+        <ul>
+            <li>Experimental phonetics</li>
+            <li>Laboratory phonology</li>
+            <li>Vowel systems and sound change</li>
+            <li>Speech perception and cue weighting</li>
+            <li>Language variation</li>
+        </ul>
+
+
+        <!-- =============================================
+             CURRENT RESEARCH PROJECT: DANTRACE
+             A more detailed project page can be added later.
+             ============================================= -->
+
+        <div class="project">
+
+            <p class="project-label">
+                Current DFG-funded research project
+            </p>
+
+            <h3 class="project-title">
+                DanTRACE
+            </h3>
+
+            <p>
+                <strong>
+                    Two routes, one destination:
+                    Stability and change in the Danish
+                    diphthong system
+                </strong>
+            </p>
+
+            <p>
+                <!-- Add a fuller description of the project here.
+                     Describe its research questions, aims,
+                     methodology, and significance. -->
+            </p>
+
+            <p class="project-details">
+                Principal Investigator: Aleese Block
+                <br>
+                Institution: IPS, LMU Munich
+                <br>
+                Funding: Deutsche Forschungsgemeinschaft (DFG)
+                <br>
+                Duration: January 2027–December 2029
+            </p>
+
+            <!-- Link to a dedicated DanTRACE project page.
+                 We will create this page separately. -->
+
+            <a href="dantrace.html">
+                More about DanTRACE →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PUBLICATIONS
+         Add your publications as they appear.
+         ================================================= -->
+
+    <section id="publications">
+
+        <h2>Publications</h2>
+
+        <!-- Example publication entry -->
+
+        <p>
+            <!--
+            Author(s). (Year). Title of publication.
+            Journal Name, volume(issue), page numbers.
+
+            <a href="https://doi.org/XXXXX">
+                DOI
+            </a>
+            -->
+        </p>
+
+        <p>
+            Publications coming soon.
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         TEACHING
+         Teaching experience, courses, and supervision.
+         ================================================= -->
+
+    <section id="teaching">
+
+        <h2>Teaching</h2>
+
+        <p>
+            <!-- Add information about your teaching,
+                 courses, and student supervision here. -->
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         CV
+         Link to a PDF version of your academic CV.
+         Put the PDF in your website folder.
+         ================================================= -->
+
+    <section id="cv">
+
+        <h2>Curriculum Vitae</h2>
+
+        <p>
+            <a href="cv.pdf" target="_blank">
+                Download my CV (PDF)
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         CONTACT
+         Professional contact information and external links.
+         ================================================= -->
+
+    <section id="contact">
+
+        <h2>Contact</h2>
+
+        <p>
+            Ludwig-Maximilians-Universität München
+        </p>
+
+        <p>
+            Email:
+
+            <a href="mailto:aleese.block@phonetik.uni-muenchen.de">
+                aleese.block@phonetik.uni-muenchen.de
+            </a>
+        </p>
+
+        <!-- Add your academic profiles -->
+
+        <p>
+            <!--
+            <a href="YOUR-ORCID-URL">ORCID</a>
+            <a href="YOUR-GOOGLE-SCHOLAR-URL">Google Scholar</a>
+            <a href="YOUR-GITHUB-URL">GitHub</a>
+            -->
+        </p>
+
+    </section>
+
+
+    <!-- =================================================
+         FOOTER
+         ================================================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Aleese Block
+        </p>
+
+    </footer>
+
 
 </body>
 </html>
